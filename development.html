@@ -1,16 +1,58 @@
-<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+		<meta charset="utf-8">
 		<title>Stella: &quot;A Multi-Platform Atari 2600 VCS Emulator&quot;</title>
-		<link href="cssscreen.css" rel="stylesheet" media="screen">
-		<link href="cssprint.css" rel="stylesheet" media="print">
+		<link href="stella.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16" />
 	</head>
 	<body id="development">
+		<div class="leftcolumn"><img src="menu-title.png" width="125" height="125" alt="Stella">
+
+<div class="menuheader">General</div>
+<ul>
+	<li><a href="index.html"       class="about"       >About Stella</a>
+	<li><a href="donations.html"   class="donations"   >DonationWare</a>
+	<li><a href="changelog.html"   class="news"        >ChangeLog</a>
+	<li><a href="screenshots.html" class="screenshots" >Screen Shots</a>
+	<li><a href="theteam.html"     class="team"        >The Team</a>
+	<li><a href="credits.html"     class="credits"     >Credits List</a>
+	<li><a href="todo.html"        class="todo"        >Todo List</a>
+</ul>
+<div class="menuheader">Documentation</div>
+<ul>
+        <li><a href="docs/index.html" class="guide">User's Guide</a>
+        <li><a href="faq.html" class="faq">FAQ (Frequently Asked Questions)</a>
+</ul>
+<div class="menuheader">Downloads</div>
+<ul>
+	<li><a href="downloads.html"   class="stable"      >Stable Releases</a>
+	<li><a href="development.html" class="development" >Development</a>
+</ul>
+<div class="menuheader">Important Links</div>
+<ul>
+	<li><a href="atari2600links.html" class="atarilinks"  >Atari 2600 Links</a>
+	<li><a href="homebrew.html"       class="homebrew"    >Homebrew Development</a>
+</ul>
+
+<div>&nbsp;</div>
+
+<img src="2600-daptor_logo.png" alt="2600-daptor" />
+<br/><br/>
+<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
+<br/><br/>
+<a href="http://bliss-box.net"><img src="blissbox_logo.png" alt="Bliss-Box" /></a>
+<br/><br/>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+<input type="hidden" name="cmd" value="_s-xclick" />
+<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
+<input type="image" src="images/ppdonate.png" width="120" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+</form>
+</div>
 		<div class="rightcolumn">
-			<div class="header"><img src="title.png" height="145" width="495"></div>
+			<div class="header"><img src="title.png" width="495" height="147" alt="Stella: A multi-platform Atari 2600 VCS emulator"></div>
 			<div class="content">
 
 <!---------------------------------------------------------------->
@@ -24,11 +66,11 @@ out the code, and in general actually compiling the project for the first time. 
 following is a description of how to do this for the three major platforms.
 
 <h3><u>Linux/UNIX</u></h3>
-<ol>
+<ol class="steps">
 
   <li><p>Getting the required tools:
-  <p>Stella needs g++-11 or clang++-10 (with up-to-date C++20 support), make and
-  <a href="http://www.libsdl.org/download-2.0.php">SDL2</a> development libraries installed.
+  <p>Stella needs g++-13 or Clang 19 (with C++23 support), make and
+  <a href="https://github.com/libsdl-org/SDL/releases">SDL3</a> (version 3.2.14 or greater) development libraries installed.
   ZLib and PNG libraries are optional; Stella will use built-in versions if none
   are installed system-wide. These packages are likely available through your distribution
   repository. Consult your specific distribution for an explanation of installing new packages.
@@ -50,8 +92,6 @@ following is a description of how to do this for the three major platforms.
   <p><B>Note: </B>You may be more familiar with graphical Git clients; these will work fine as well.
   </li>
 
-  <br/>
-
   <li><p>Compiling the source code:
   <p><ol>
     <li>Generic build &mdash; When testing changes or creating personal builds, it's best to use
@@ -70,8 +110,6 @@ dpkg-buildpackage</div>
     </ol>
   </li>
 
-  <br/>
-
   <li><p>Contributing</p>
   <p>
   If you'd like to contribute to Stella, create a fork of the repository on github
@@ -87,23 +125,21 @@ dpkg-buildpackage</div>
   and send it to the email address above. Please check out the
   <a href="https://git-scm.com/docs/git-diff">git documentation</a> on how
   to select particular commits for diffing.
-  </p>
 
   <p>Before you start modifying code, it's best to <I>update</I> your local copy of the source code (so
   that you can see changes that others have made).  To do this, use the following command:
   <div class="con">git pull</div>
-  </p>
 
 </ol>
 
 <br/>
 <h3><u>Apple macOS</u></h3>
-<ol>
+<ol class="steps">
 
   <li><p>Getting the required tools:
-  <p>Stella needs macOS 12 and associated Xcode version for compilation.  You will also need the SDL2 development libraries,
-  located at <a href="http://www.libsdl.org/download-2.0.php">libsdl.org</a>.  You will need
-  to download <B>SDL2-2.0.14.dmg</B> (or newer, if available).
+  <p>Stella needs macOS 26.0 and Xcode 26.0 (or newer) for compilation.  You will also need the SDL3 development libraries,
+  located at <a href="https://github.com/libsdl-org/SDL/releases">GitHub</a>.  The version you want will be named
+  <B>SDL3-3.x.y.dmg</B> (version 3.2.14 or greater); download the latest version.
 
   <br/>
 
@@ -119,23 +155,21 @@ dpkg-buildpackage</div>
   <p><B>Note: </B>You may be more familiar with graphical Git clients; these will work fine as well.
   </li>
 
-  <br/>
-
   <li><p>Compiling the source code:
   <p><ol>
-    <li>The Xcode project is located at <I>src/macos/stella.xcodeproj</I> and is for ARM M1 and 64-bit Intel machines.
+    <li>The Xcode project is located at <I>src/os/macos/stella.xcodeproj</I> and builds for both 64-bit ARM and 64-bit Intel machines.
     </li>
 
-    <li><p>Place the <I>SDL.framework</I> bundle (located in the <B>SDL2 dmg</B> file
-    you downloaded earlier) into the <I>/Library/Frameworks</I> directory.
+    <li><p>Copy the <I>SDL3.xcframework</I> bundle (located in the <B>SDL3 dmg</B> file
+    you downloaded earlier) into the <I>src/os/macos/Frameworks</I> directory (create it if necessary).
     </li>
 
-    <li><p>Open the project file using Xcode 12.</li>
+    <li><p>Open the project file using Xcode 26.</li>
 
     <li><p>Build the project by pressing Cmd-b, and run by pressing Cmd-r.</li>
 
     <li><p><B>Optional:</B> creating a DMG for release:
-    <p><div class="con">cd 'location of stella source code'/src/macos
+    <p><div class="con">cd 'location of stella source code'/src/os/macos
 ./Create_build.sh 'version #'</div>
     <p>This will create a DMG installation archive on your desktop.
     <p>The Stella.app bundle can be copied to your <I>Applications</I> folder, or wherever you
@@ -159,23 +193,21 @@ dpkg-buildpackage</div>
   and send it to the email address above. Please check out the
   <a href="https://git-scm.com/docs/git-diff">git documentation</a> on how
   to select particular commits for diffing.
-  </p>
 
   <p>Before you start modifying code, it's best to <I>update</I> your local copy of the source code (so
   that you can see changes that others have made).  To do this, use the following command:
   <div class="con">git pull</div>
-  </p>
 
 </ol>
 
 <br/>
-<h3><u>Windows 7/8/10/11</u></h3>
-<ol>
+<h3><u>Windows 10/11</u></h3>
+<ol class="steps">
 
   <li><p>Getting the required tools:
-  <p>Stella needs <a href="https://www.visualstudio.com/vs/community">Visual Studio C++ 2022</a>.
-  You will also need the SDL2 development libraries, located at <a href="https://github.com/libsdl-org/SDL/releases">GitHub</a>.
-  The version you want will be named SDL2-devel-2.2.x-VC.zip (where 'x' is dependent on the version); download the latest version.
+  <p>Stella needs <a href="https://www.visualstudio.com/vs/community">Visual Studio C++ 2026 Community Edition</a>.
+  You will also need the SDL3 development libraries, located at <a href="https://github.com/libsdl-org/SDL/releases">GitHub</a>.
+  The version you want will be named SDL3-devel-3.x.y-VC.zip (version 3.2.14 or greater); download the latest version.
   <p>You will also need a Git client; the following assumes you are using <a href="https://tortoisegit.org">
   TortoiseGit</a>.
 
@@ -188,7 +220,7 @@ dpkg-buildpackage</div>
   this code, you will need to install TortoiseGit, which you downloaded above.
   <p>Once TortoiseGit is installed, you should right-click somewhere in Windows Explorer where
   you wish to download the files, right-click and select <B>Git Clone...</B>  This will produce a window as follows:
-  <p><blockquote><img src="images/git_clone.png"/></blockquote>
+  <p><blockquote><img src="images/git_clone.png" alt="TortoiseGit clone dialog"></blockquote>
   <p>The <I>URL of repository</I> must be the same, but the <I>Checkout directory</I> will be
   specific to your system.
   <p>This will checkout from the <i>master branch</i> for local modifications.
@@ -200,23 +232,21 @@ dpkg-buildpackage</div>
   can find the SDL development files:
   <ol>
     <li><p>Open the folder REPO_DIR\src\os\windows, similar to the following:
-      <p><blockquote><img src="images/vs_open.png"/></blockquote>
-    <li><p>Unzip the <B>SDL2-devel-2.2.x-VC.zip</B> file you downloaded above into this folder.
-      This will create a folder named SDL2-2.2.x (where 'x' depends on the version you downloaded),
+      <p><blockquote><img src="images/vs_open.png" alt="The src\os\windows folder in Windows Explorer"></blockquote>
+    <li><p>Unzip the <B>SDL3-devel-3.x.y-VC.zip</B> file you downloaded above into this folder.
+      This will create a folder named SDL3-3.x.y (where 'x.y' depends on the version you downloaded),
       which should contain, among other things, folders named 'include' and 'lib'.
-    <li><p>Rename this folder to 'SDL'.  In the end, you must have a folder named SDL in src\os\windows,
+    <li><p>Rename this folder to 'SDL3'.  In the end, you must have a folder named SDL3 in src\os\windows,
       and the folder must contain 'include' and 'lib' folders as well.
     <li><p>Open the Visual Studio project file (Stella.vcxproj) and build the project; it should run to completion,
       perhaps with some warnings. Stella can be built for either x64 or ARM64 by choosing the corresponding build
       target.
     <li><p>If you try to run at this point, it will probably complain that it can't find
-      SDL2.dll.  Manually copy this file from the SDL folder to the following location:
-      <blockquote><pre>
+      SDL3.dll.  Manually copy this file from the SDL3 folder to the following location:
+      <pre>
 	For the x64 version: <I>x64\Release</I> and <I>x64\Debug</I> subfolders
-      </pre></blockquote>
-      <blockquote><pre>
 	For the ARM64 version: <I>arm64\Release</I> and <I>arm64\Debug</I> subfolders
-      </pre></blockquote>
+      </pre>
     <li>You may also get an error that the libraries <B>msvcp140.dll</B> and/or <B>msvcr140.dll</B> are not available.
       If so, you will need to download them from
       <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Visual C++ Redistributable Packages for Visual Studio</a>
@@ -251,55 +281,12 @@ dpkg-buildpackage</div>
 <!---------------------------------------------------------------->
 
 			</div>
-			<div class="footer"><hr><p>Copyright &copy; 1995-2025
+			<div class="footer"><hr><p><span class="copyright"></span>
 <a href="http://www.bradfordmott.com">Bradford W. Mott</a>,
 <a href="http://minbar.org">Stephen Anthony</a> and
 <a href="theteam.html">The Stella Team</a>
-<br/>	Site Updated January 3, 2025</p>
+<br/><span class="site-updated"></span></p>
 </div>
 		</div>
-		<div class="leftcolumn"><img src="menu-title.gif" width="125" height="125">
-
-<div class="menuheader">General</div>
-<ul>
-	<li><a href="index.html"       id="about"       >About Stella</a>
-	<li><a href="donations.html"   id="donations"   >DonationWare</a>
-	<li><a href="changelog.html"   id="news"        >ChangeLog</a>
-	<li><a href="screenshots.html" id="screenshots" >Screen Shots</a>
-	<li><a href="theteam.html"     id="team"        >The Team</a>
-	<li><a href="credits.html"     id="credits"     >Credits List</a>
-	<li><a href="todo.html"        id="todo"        >Todo List</a>
-</ul>
-<div class="menuheader">Documentation</div>
-<ul>
-        <li><a href="docs/index.html" id="guide">User's Guide</a>
-        <li><a href="faq.html" id="faq">FAQ (Frequently Asked Questions)</a>
-</ul>
-<div class="menuheader">Downloads</div>
-<ul>
-	<li><a href="downloads.html"   id="stable"      >Stable Releases</a>
-	<li><a href="development.html" id="development" >Development</a>
-</ul>
-<div class="menuheader">Important Links</div>
-<ul>
-	<li><a href="atari2600links.html" id="atarilinks"  >Atari 2600 Links</a>
-	<li><a href="homebrew.html"       id="homebrew"    >Homebrew Development</a>
-</ul>
-
-<div>&nbsp;</div>
-
-<a href="http://www.2600-daptor.com"><img src="2600-daptor_logo.png" alt="2600-daptor" /></a>
-<br/><br/>
-<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
-<br/><br/>
-<a href="http://bliss-box.net"><img src="blissbox_logo.png" alt="Bliss-Box" /></a>
-<br/><br/>
-<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-<input type="hidden" name="cmd" value="_s-xclick" />
-<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
-<input type="image" src="images/ppdonate.png" width="120" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-<img alt="" border="0" src="https://www.paypal.com/en_CA/i/scr/pixel.gif" width="1" height="1" />
-</form>
-</div>
 	</body>
 </html>

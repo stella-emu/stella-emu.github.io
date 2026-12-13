@@ -1,14 +1,13 @@
-<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta charset="utf-8">
     <title>Stella: &quot;A Multi-Platform Atari 2600 VCS Emulator&quot;</title>
-    <link href="cssscreen.css" rel="stylesheet" media="screen">
-    <link href="cssprint.css" rel="stylesheet" media="print">
+    <link href="stella.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16" />
 
-    <script defer>
+    <script>
       function update()
       {
         const queryString = window.location.search;
@@ -16,72 +15,110 @@
 
         if(urlParams.has('version'))
         {
-          if(urlParams.get('version') >= '7.0')
+          if(parseFloat(urlParams.get('version')) >= 8.0)
             alert("You already have the latest Stella version.");
           else
-            alert("A never version of Stella is available.");
+            alert("A newer version of Stella is available.");
         }
       }
     </script>
 
   </head>
   <body id="stable" onload="update();">
+    <div class="leftcolumn"><img src="menu-title.png" width="125" height="125" alt="Stella">
+
+<div class="menuheader">General</div>
+<ul>
+  <li><a href="index.html"       class="about"       >About Stella</a>
+  <li><a href="donations.html"   class="donations"   >DonationWare</a>
+  <li><a href="changelog.html"   class="news"        >ChangeLog</a>
+  <li><a href="screenshots.html" class="screenshots" >Screen Shots</a>
+  <li><a href="theteam.html"     class="team"        >The Team</a>
+  <li><a href="credits.html"     class="credits"     >Credits List</a>
+  <li><a href="todo.html"        class="todo"        >Todo List</a>
+</ul>
+<div class="menuheader">Documentation</div>
+<ul>
+        <li><a href="docs/index.html" class="guide">User's Guide</a>
+        <li><a href="faq.html" class="faq">FAQ (Frequently Asked Questions)</a>
+</ul>
+<div class="menuheader">Downloads</div>
+<ul>
+  <li><a href="downloads.html"   class="stable"      >Stable Releases</a>
+  <li><a href="development.html" class="development" >Development</a>
+</ul>
+<div class="menuheader">Important Links</div>
+<ul>
+  <li><a href="atari2600links.html" class="atarilinks"  >Atari 2600 Links</a>
+  <li><a href="homebrew.html"       class="homebrew"    >Homebrew Development</a>
+</ul>
+
+<div>&nbsp;</div>
+
+<img src="2600-daptor_logo.png" alt="2600-daptor" />
+<br/><br/>
+<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
+<br/><br/>
+<a href="http://bliss-box.net"><img src="blissbox_logo.png" alt="Bliss-Box" /></a>
+<br/><br/>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+<input type="hidden" name="cmd" value="_s-xclick" />
+<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
+<input type="image" src="images/ppdonate.png" width="120" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+</form>
+</div>
     <div class="rightcolumn">
-      <div class="header"><img src="title.png" height="145" width="495"></div>
+      <div class="header"><img src="title.png" width="495" height="147" alt="Stella: A multi-platform Atari 2600 VCS emulator"></div>
       <div class="content">
 
 <!---------------------------------------------------------------->
-<table BORDER=0 CELLPADDING=6 WIDTH="100%">
+<table class="listing">
 
   <tr>
-    <td><b>Latest&nbsp;Release (v/ 7.0)</b></td>
+    <td><b>Latest&nbsp;Release (v/ 8.0)</b></td>
     <td>&nbsp;</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/Stella-7.0c-x64.exe">Stella-7.0c-x64.exe</a></td>
-    <td BGCOLOR="#FFCC99">Binary installer (exe) for 64-bit Windows 7/8/10/11 (*)</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/8.0/Stella-8.0-x64.exe">Stella-8.0-x64.exe</a></td>
+    <td class="desc">Binary installer (exe) for 64-bit Windows 10/11 (*)</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/Stella-7.0c-windows.zip">Stella-7.0c-windows.zip</a></td>
-    <td BGCOLOR="#FFCC99">Binary ZIP for 64-bit Windows 7/8/10/11 (*)</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/8.0/Stella-8.0-windows.zip">Stella-8.0-windows.zip</a></td>
+    <td class="desc">Binary ZIP for 64-bit Windows 10/11 (*)</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/Stella-7.0-macos.dmg">Stella-7.0-macos.dmg</a></td>
-    <td BGCOLOR="#FFCC99">Binary DMG for macOS (ARM M1 and 64-bit Intel)</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/8.0/Stella-8.0-macos.dmg">Stella-8.0-macos.dmg</a></td>
+    <td class="desc">Binary DMG for macOS 26.0 and above (64-bit ARM and 64-bit Intel)</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella_7.0_amd64.deb">stella_7.0_amd64.deb</a></td>
-    <td BGCOLOR="#FFCC99">Binary 64-bit DEB for Ubuntu 22.04</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/8.0/stella_8.0_amd64.deb">stella_8.0_amd64.deb</a></td>
+    <td class="desc">Binary 64-bit DEB for Ubuntu</td>
   </tr>
 
 <!--
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella_7.0_ubuntu-18.04_amd64.deb">stella_7.0_ubuntu-18.04_amd64.deb</a></td>
-    <td BGCOLOR="#FFCC99">Binary 64-bit DEB for Ubuntu 18.04 (contributed by SvOlli)</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella_7.0_ubuntu-18.04_amd64.deb">stella_7.0_ubuntu-18.04_amd64.deb</a></td>
+    <td class="desc">Binary 64-bit DEB for Ubuntu 18.04 (contributed by SvOlli)</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella_7.0_arm64.deb">stella_7.0_arm64.deb</a></td>
-    <td BGCOLOR="#FFCC99">Binary 64-bit DEB for Raspberry Pi (contributed by SvOlli)</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella_7.0_arm64.deb">stella_7.0_arm64.deb</a></td>
+    <td class="desc">Binary 64-bit DEB for Raspberry Pi (contributed by SvOlli)</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella_7.0_armhf.deb">stella_7.0_armhf.deb</a></td>
-    <td BGCOLOR="#FFCC99">Binary 32-bit DEB for Raspberry Pi (contributed by SvOlli)</td>
-  </tr>
-
-  <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/DirtyHairy/r77-firmware-ng/releases/tag/stella-6.6.0">r77-firmware-ng 6.6.0</a></td>
-    <td BGCOLOR="#FFCC99">Complete distribution and port for the RetroN 77</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella_7.0_armhf.deb">stella_7.0_armhf.deb</a></td>
+    <td class="desc">Binary 32-bit DEB for Raspberry Pi (contributed by SvOlli)</td>
   </tr>
 -->
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://github.com/stella-emu/stella/releases/download/7.0/stella-7.0-src.tar.xz">stella-7.0-src.tar.xz</a></td>
-    <td BGCOLOR="#FFCC99">Source code tarball for all systems</td>
+    <td class="name"><a href="https://github.com/stella-emu/stella/releases/download/8.0/stella-8.0-src.tar.xz">stella-8.0-src.tar.xz</a></td>
+    <td class="desc">Source code tarball for all systems</td>
   </tr>
 
   <tr>
@@ -101,31 +138,24 @@
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="launcher-resources/stella-snapshots.zip">stella-snapshots.zip</a></td>
-    <td BGCOLOR="#FFCC99">Snapshot files for use in ROM launcher/ROM Info Viewer [2022-06-13]</td>
+    <td class="name"><a href="launcher-resources/stella-snapshots.zip">stella-snapshots.zip</a></td>
+    <td class="desc">Snapshot files for use in ROM launcher/ROM Info Viewer [2022-06-13]</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="launcher-resources/R77 Custom snapshots.zip">RetroN 77 custom snapshots.zip</a></td>
-    <td BGCOLOR="#FFCC99">Additional snapshot files including box art for use in ROM launcher/ROM Info Viewer.
-      Especially tailored for the RetroN 77 (provided by AtariAge user
-      <a href="https://atariage.com/forums/profile/71866-wilfwilfus">wilfwilfus</a>). [2021-07-01]</td>
+    <td class="name"><a href="https://www.mediafire.com/folder/9ybgg9um9nuvf/Stella">More images/bezels</a></td>
+    <td class="desc">You can find many more images for the ROM launcher and bezels here. [2023-08-25]</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="https://www.mediafire.com/folder/9ybgg9um9nuvf/Stella">More images/bezels...</a></td>
-    <td BGCOLOR="#FFCC99">You can find many more images for the ROM launcher and bezels here. [2023-08-25]</td>
+    <td class="name"><a href="evdev-joystick.tar.xz">evdev-joystick.tar.xz</a></td>
+    <td class="desc">Application for calibrating Linux 'evdev' joysticks (useful to eliminate deadzone on Stelladaptor/2600-daptor devices) [2019-02-07]</td>
   </tr>
 
   <tr>
-    <td BGCOLOR="#CCCCCC"><a href="evdev-joystick.tar.xz">evdev-joystick.tar.xz</a></td>
-    <td BGCOLOR="#FFCC99">Application for calibrating Linux 'evdev' joysticks (useful to eliminate deadzone on Stelladaptor/2600-daptor devices) [2019-02-07]</td>
-  </tr>
-
-  <tr>
-    <td BGCOLOR="#CCCCCC">
+    <td class="name">
       <a href="https://github.com/stella-emu/stella" target="_top">Github project page</a></td>
-    <td BGCOLOR="#ddCC99">Source code, and links to older releases on the Github Stella project page</td>
+    <td class="desc-alt">Source code, and links to older releases on the Github Stella project page</td>
   </tr>
 
   <tr>
@@ -137,55 +167,12 @@
 <!---------------------------------------------------------------->
 
       </div>
-      <div class="footer"><hr><p>Copyright &copy; 1995-2025
+      <div class="footer"><hr><p><span class="copyright"></span>
 <a href="http://www.bradfordmott.com">Bradford W. Mott</a>,
 <a href="http://minbar.org">Stephen Anthony</a> and
 <a href="theteam.html">The Stella Team</a>
-<br/> Site Updated January 3, 2025</p>
+<br/><span class="site-updated"></span></p>
 </div>
     </div>
-    <div class="leftcolumn"><img src="menu-title.gif" width="125" height="125">
-
-<div class="menuheader">General</div>
-<ul>
-  <li><a href="index.html"       id="about"       >About Stella</a>
-  <li><a href="donations.html"   id="donations"   >DonationWare</a>
-  <li><a href="changelog.html"   id="news"        >ChangeLog</a>
-  <li><a href="screenshots.html" id="screenshots" >Screen Shots</a>
-  <li><a href="theteam.html"     id="team"        >The Team</a>
-  <li><a href="credits.html"     id="credits"     >Credits List</a>
-  <li><a href="todo.html"        id="todo"        >Todo List</a>
-</ul>
-<div class="menuheader">Documentation</div>
-<ul>
-        <li><a href="docs/index.html" id="guide">User's Guide</a>
-        <li><a href="faq.html" id="faq">FAQ (Frequently Asked Questions)</a>
-</ul>
-<div class="menuheader">Downloads</div>
-<ul>
-  <li><a href="downloads.html"   id="stable"      >Stable Releases</a>
-  <li><a href="development.html" id="development" >Development</a>
-</ul>
-<div class="menuheader">Important Links</div>
-<ul>
-  <li><a href="atari2600links.html" id="atarilinks"  >Atari 2600 Links</a>
-  <li><a href="homebrew.html"       id="homebrew"    >Homebrew Development</a>
-</ul>
-
-<div>&nbsp;</div>
-
-<a href="http://www.2600-daptor.com"><img src="2600-daptor_logo.png" alt="2600-daptor" /></a>
-<br/><br/>
-<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
-<br/><br/>
-<a href="http://bliss-box.net"><img src="blissbox_logo.png" alt="Bliss-Box" /></a>
-<br/><br/>
-<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-<input type="hidden" name="cmd" value="_s-xclick" />
-<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
-<input type="image" src="images/ppdonate.png" width="120" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-<img alt="" border="0" src="https://www.paypal.com/en_CA/i/scr/pixel.gif" width="1" height="1" />
-</form>
-</div>
   </body>
 </html>

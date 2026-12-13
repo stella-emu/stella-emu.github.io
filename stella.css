@@ -1,0 +1,121 @@
+/* stella-emu.github.io stylesheet; same layout as the User's Guide (docs/stella.css) */
+
+body {
+  color: black;
+  font-size: 12pt;
+  font-family: Arial, Helvetica, Geneva, Swiss, SunSans-Regular, sans-serif;
+  background: linear-gradient(to right, #fbc505 180px, white 180px);
+  margin: 0;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+}
+td, th { font-size: 12pt; }
+img { border: none; }
+a:link, a:active, a:visited { color: blue; }
+a:hover { color: red; }
+
+/* Left-hand menu, kept in view while the page scrolls */
+.leftcolumn {
+  font-size: 10pt;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 20px 0 20px 20px;
+}
+.leftcolumn > img:first-child { display: block; }
+.menuheader {
+  font-weight: bold;
+  font-size: 11pt;
+  margin-top: 20px;
+  margin-bottom: 5px;
+}
+.leftcolumn ul { list-style-type: none; margin: 0; padding: 0; }
+.leftcolumn ul li a {
+  text-decoration: none;
+  margin-bottom: 3px;
+  padding: 3px;
+  width: 130px;
+  display: block;
+}
+.leftcolumn ul li a:link,
+.leftcolumn ul li a:visited { color: black; background-color: #ffd766; }
+.leftcolumn ul li a:active  { color: white; background-color: red; }
+.leftcolumn ul li a:hover   { color: red; background-color: white; }
+
+body#about a.about,
+body#donations a.donations,
+body#news a.news,
+body#screenshots a.screenshots,
+body#team a.team,
+body#credits a.credits,
+body#todo a.todo,
+body#guide a.guide,
+body#faq a.faq,
+body#stable a.stable,
+body#development a.development,
+body#atarilinks a.atarilinks,
+body#homebrew a.homebrew {
+  color: black;
+  background: white url(menucurrent.png) no-repeat right top;
+}
+
+/* Page body */
+.rightcolumn {
+  padding: 20px;
+  min-width: 0;
+}
+.header img { width: 495px; height: auto; max-width: 100%; }
+.content { margin-top: 20px; }
+.footer { font-size: 10pt; margin-top: 40px; }
+
+/* Footer text shared by every page: change it here only */
+.footer .copyright::before { content: "Copyright \00A9  1995-2026"; }
+.footer .site-updated::before { content: "Site Updated December 25, 2026"; }
+
+/* Two-column listing tables (downloads, links, credits, ...) */
+table.listing { width: 100%; }
+table.listing th, table.listing td { padding: 6px; }
+td.name { background-color: #cccccc; }
+td.desc { background-color: #ffcc99; }
+td.desc-alt { background-color: #ddcc99; }
+
+table.shaded_content th { text-align: left; font-weight: normal; background-color: #cccccc; }
+table.shaded_content td { background-color: #ffcc99; }
+table.shaded_content th.nocolor { font-weight: bold; background-color: white; }
+table.shaded_content td.nocolor { background-color: white; }
+
+/* Screenshots page */
+.center { text-align: center; }
+table.center { margin-left: auto; margin-right: auto; }
+table.shots td { padding: 5px; }
+.title-large { font-size: x-large; font-weight: bold; }
+
+/* Text sizes (replacing the old <font size> markup) */
+.larger { font-size: large; }
+.huge { font-size: x-large; }
+
+/* Extra space between list items */
+ul.spaced > li + li, ol.steps > li + li { margin-top: 1em; }
+
+/* Tables with cell borders (the old border="1" look) */
+table.bordered { border: 1px outset gray; }
+table.bordered td, table.bordered th { border: 1px inset gray; }
+
+/* Console commands and output */
+div.con {
+  margin: 0 20px;
+  padding: 5px 10px;
+  border: thin rgb(10,10,10) solid;
+  font-family: monospace;
+  background: rgb(230,230,250);
+  white-space: pre;
+}
+
+@media print {
+  body { display: block; background: white; margin: 20px; }
+  .leftcolumn { display: none; }
+  .rightcolumn { padding: 0; }
+}

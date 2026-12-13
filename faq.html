@@ -1,16 +1,58 @@
-<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta charset="utf-8">
     <title>Stella: &quot;A Multi-Platform Atari 2600 VCS Emulator&quot;</title>
-    <link href="cssscreen.css" rel="stylesheet" media="screen">
-    <link href="cssprint.css" rel="stylesheet" media="print">
+    <link href="stella.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16" />
   </head>
   <body id="faq">
+    <div class="leftcolumn"><img src="menu-title.png" width="125" height="125" alt="Stella">
+
+<div class="menuheader">General</div>
+<ul>
+  <li><a href="index.html"       class="about"       >About Stella</a>
+  <li><a href="donations.html"   class="donations"   >DonationWare</a>
+  <li><a href="changelog.html"   class="news"        >ChangeLog</a>
+  <li><a href="screenshots.html" class="screenshots" >Screen Shots</a>
+  <li><a href="theteam.html"     class="team"        >The Team</a>
+  <li><a href="credits.html"     class="credits"     >Credits List</a>
+  <li><a href="todo.html"        class="todo"        >Todo List</a>
+</ul>
+<div class="menuheader">Documentation</div>
+<ul>
+        <li><a href="docs/index.html" class="guide">User's Guide</a>
+        <li><a href="faq.html" class="faq">FAQ (Frequently Asked Questions)</a>
+</ul>
+<div class="menuheader">Downloads</div>
+<ul>
+  <li><a href="downloads.html"   class="stable"      >Stable Releases</a>
+  <li><a href="development.html" class="development" >Development</a>
+</ul>
+<div class="menuheader">Important Links</div>
+<ul>
+  <li><a href="atari2600links.html" class="atarilinks"  >Atari 2600 Links</a>
+  <li><a href="homebrew.html"       class="homebrew"    >Homebrew Development</a>
+</ul>
+
+<div>&nbsp;</div>
+
+<img src="2600-daptor_logo.png" alt="2600-daptor" />
+<br/><br/>
+<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
+<br/><br/>
+<a href="http://bliss-box.net"><img src="blissbox_logo.png" alt="Bliss-Box" /></a>
+<br/><br/>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+<input type="hidden" name="cmd" value="_s-xclick" />
+<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
+<input type="image" src="images/ppdonate.png" width="120" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+</form>
+</div>
     <div class="rightcolumn">
-      <div class="header"><img src="title.png" height="145" width="495"></div>
+      <div class="header"><img src="title.png" width="495" height="147" alt="Stella: A multi-platform Atari 2600 VCS emulator"></div>
       <div class="content">
 
 <!---------------------------------------------------------------->
@@ -38,7 +80,7 @@ about it - nothing.</p>
 in a real console.  In other words, the same thing would happen on a real TV.  Since
 Stella is all about emulating a real console as closely as possible, this is not a bug,
 and won't be 'fixed'.  Technically, it is known as <I>HMOVE blanking</I>, the specifics
-of which you can find documented in the <a href="http://www.alienbill.com/2600/101/docs/stella.html">Stella&nbsp;Programmer's&nbsp;Guide</a>.</p>
+of which you can find documented in the <a href="https://alienbill.com/2600/101/docs/stella.html">Stella&nbsp;Programmer's&nbsp;Guide</a>.</p>
 
 <br>
 
@@ -47,19 +89,20 @@ of which you can find documented in the <a href="http://www.alienbill.com/2600/1
 settings file, and restart the application.  The
 settings file is stored in different places depending on the operating system
 you're using:</p>
-<ul>
-  <li><b>Windows 7/8/10:</b>&nbsp;&nbsp;Open Windows Explorer and type
-'%appdata%\stella' into the address bar. This will bring you to
-the directory where Stella stores its settings.  Find and delete/rename
-the file named 'stella.sqlite3'.</li>
-<br>
+<ul class="spaced">
+  <li><b>Windows 10/11:</b>&nbsp;&nbsp;Open Windows Explorer and type
+'%appdata%\Stella' into the address bar. This will bring you to
+the directory where Stella stores its settings.</li>
   <li><b>macOS:</b>&nbsp;&nbsp;Open Finder, and navigate to your home directory, then
-Library/Application/Support/Stella.  Find and delete/rename the file
-named 'stella.sqlite3'.</li>
-<br>
-  <li><b>Linux/UNIX:</b>&nbsp;&nbsp;Find and delete/rename the file named
-'$HOME/.config/stella/stella.sqlite3'.</li>
+Library/Application Support/Stella.</li>
+  <li><b>Linux/UNIX:</b>&nbsp;&nbsp;Go to the directory '$HOME/.config/stella'
+(or '$XDG_CONFIG_HOME/stella', if that variable is set).</li>
 </ul>
+<p>Find and delete/rename the file named 'stella.sqlite3', along with
+'stella.sqlite3-wal' if it exists (the two files belong together).  If you
+start Stella with 'basedir' or 'baseinappdir', the files are in that base
+directory instead.  See <a href="docs/features.html#UserData">User Data</a> in
+the manual for more information.</p>
 <p><b><u>Very Important:</u></b>&nbsp;&nbsp;Un-installing and re-installing
 the application will have absolutely no effect on your settings file.
 This is a commonly reported practice, but it is completely unnecessary.
@@ -76,9 +119,10 @@ a game, but it also comes with very complex developer options.  As the
 saying goes: 'with great power comes great responsibility'.  There
 are many options to explain, and as such, the manual is necessarily
 long.</p>
-<p>That being said, recent versions of the manual are organized into
-'Getting Started' and 'Advanced Configuration' sections, with many
-subsections below those.  So don't be discouraged by the size of
+<p>That being said, the manual is split into separate pages
+(Getting Started, Hotkeys, Options, Command Line, Features, Properties
+and Debugger), and most dialogs in Stella have a '?' button that opens
+the manual at the related paragraph.  So don't be discouraged by the size of
 the manual.  Most of the time, much of the manual can be ignored
 completely.  And if all else fails, you can use the search function
 in your web browser :)</p>
@@ -89,7 +133,7 @@ in your web browser :)</p>
 <p>This is mentioned near the very beginning of the manual.  The
 premiere website for all things Atari-related is <a href="http://atariage.com">
 AtariAge</a>.  As for how to start playing a game, I refer you to the
-'Getting Started' section of the manual, as mentioned in a previous FAQ item.</p>
+<a href="docs/getting-started.html">Getting Started</a> page of the manual.</p>
 
 <br>
 
@@ -115,16 +159,7 @@ in sequence until it finds one that works.  If you're not using 'PulseAudio' or
 any other sound server, it can take up to 5 seconds or more before Stella
 realizes this.  The easiest workaround is to specifically tell the audio system
 which device you'll be using.  Place the following in your startup script:
-<pre>  export SDL_AUDIODRIVER=alsa</pre></p>
-<p>Yet another problem is that you could have an obsolete 'stella.pro' file
-that is being read each time Stella starts.  As Stella now has a built-in ROM
-properties database, you no longer need use an external one.  Any external
-database will override the properties built into Stella, and will cause the
-application to start more slowly.  Normally, your stella.pro file will be
-quite small, and only contain changes for specific ROMs you're interested in.
-This means it will either be non-existent or a few kilobytes in size at most.
-If you find one that is over 400KB, then it's probably obsolete and should
-be edited down or removed entirely.</p>
+<pre>  export SDL_AUDIO_DRIVER=alsa</pre>
 <br>
 
 <h3>I've located some ROMs and can get them to start in Stella, but I don't
@@ -136,7 +171,7 @@ indicate that you are ready to play the game.  Now, which game requires which
 button(s) to be pressed (if any) leads to the second issue ...</p>
 <p>There were manuals included with most games sold for the Atari 2600.  These
 manuals will explain in detail how to start the game, how to play it, etc., and
-are available in the <a href="http://www.atariage.com/system_items.html?SystemID=2600&ItemTypeID=MANUAL">AtariAge manuals area</a>.
+are available in the <a href="https://atariage.com/system_items.php?SystemID=2600&ItemTypeID=MANUAL">AtariAge manuals area</a>.
 Explaining every single game out there is beyond the scope of the Stella
 project.  In fact, most of us developers probably haven't even played every
 single game out there.</p>
@@ -149,7 +184,7 @@ are being used with it.</h3>
 knows about (in its internal database) includes information about the controller
 type, so you normally would never need to set it manually.  Now, to see which
 controller a game is using, you can either look at 'Game Properties' in the
-user interface, or turn on 'ROM Info mode', which shows game snapshots and
+user interface, or look at the 'ROM Info Viewer' in the ROM launcher, which shows game snapshots and
 other useful information.  And of course, you could read the manual for the
 particular game too.</p>
 <p>OK, that's half the solution.  The other half is knowing how the controller
@@ -157,14 +192,14 @@ is 'mapped' to Stella (ie, which keyboard key, mouse button or gamepad
 button/axis corresponds to which event on a real system).  For this, see the
 various mappings in the manual.  The defaults mappings are usually fine, but
 Stella is very configurable, and these mappings can be changed to your own preferences.
-This is explained under 'Advanced Configuration' in the manual,
+This is explained under <a href="docs/options.html#Remapping">Event Remapping/Input Devices</a> in the manual,
 and is beyond the scope of this FAQ.</p>
 
 <br>
 
 <h3>There seems to be a 'deadzone' when using a Stelladaptor/2600-daptor(II) and
 real paddles in certain games when using Stella in Linux.</h3>
-<p>This problem is caused by SDL2 using 'evdev' joysticks by default, but not
+<p>This problem is caused by SDL using 'evdev' joysticks by default, but not
 having the ability to actually change the deadzone.  An external application
 has been developed, located at <a href="evdev-joystick.tar.xz">evdev-joystick.tar.xz</a>,
 which will let you set the deadzone to 0 and have smoother paddle movement.
@@ -174,9 +209,11 @@ Download this application, decompress it, and follow the included instructions.<
 
 <h3>I'm experiencing sound issues, and the emulation doesn't sound authentic
 compared to a real system.</h3>
-<p>Always make sure you try setting the sound 'fragment size' to 512 bytes
-before reporting this as a bug.  In fact, try playing with the various
-options under 'Audio Settings' to see if it makes any difference as well.</p>
+<p>Before reporting this as a bug, try the various audio presets and options
+(sample rate, resampling quality, headroom and buffer size) under
+<a href="docs/options.html#VideoAudioAudio">Video &amp; Audio Settings (Audio)</a>
+to see if it makes any difference.  Setting the resampling quality to 'High' or 'Ultra'
+avoids the screeching artifacts that 'Low' can cause in some games.</p>
 
 <br>
 
@@ -203,14 +240,16 @@ ROMs that have been released since Stella was last updated.  In this
 case, the default is to assume a joystick controller.</p>
 <p>If you want something other than a joystick, then you'll have to
 add custom properties for the ROM.  Go to Options -&gt; Game Properties
--&gt; Controller, and change to the desired type.  Then click 'OK'.
+-&gt; Controllers, and change to the desired type.  Then click 'OK'.
 These settings are now saved, and need not be entered again.</p>
 <p><b>Note to developers:</b> Each time you recompile your ROM, you're
 essentially creating what Stella considers a new ROM image.  As such,
 the game properties you set previously won't work, and will have to be
 entered again.  If you're doing this often (in an edit-compile-test
 situation), consider using commandline arguments to set the controller
-type, which is much faster than navigating the UI.</p>
+type, which is much faster than navigating the UI.  Alternatively, keep a
+<a href="docs/properties.html#Properties">property file</a> (e.g. 'mygame.pro'
+next to 'mygame.bin') with the properties you need.</p>
 
 <br>
 
@@ -225,21 +264,21 @@ fullscreen mode, so a video mode change never actually happens.</p>
 
 <h3>What options should I use to get the most authentic emulation
 possible?</h3>
-<p>In my experience, using Direct3D/OpenGL rendering mode with vertical sync
-enabled will result in smooth graphical performance.  Of course, this
+<p>In my experience, using the 'Auto' renderer (which picks the best hardware-accelerated
+renderer for your platform) with 'VSync' enabled will result in smooth graphical performance.  Of course, this
 is only true if your system supports vertical sync, and in general is
 only useful on monitors with a 60Hz refresh rate (all current LCDs).
 Finally, there are some <a href="http://slack.net/~ant/libs/ntsc.html">Blargg TV effects</a>
 that you might find interesting.  Overall, to get more authentic looking
-emulation video-wise, you need to use a hardware-accelerated video mode
-(Direct3D/OpenGL/ES). If your video card doesn't properly support hardware
+emulation video-wise, you need to use a hardware-accelerated renderer
+(i.e. anything other than 'Software'). If your video card doesn't properly support hardware
 acceleration, consider upgrading it to one that does :)</p>
-<p>In terms of sound, try setting the fragment size as small as possible
-while not introducing any distortion.  The smaller the size, the more
-accurate the audio 'resolution'.</p>
+<p>In terms of sound, try a high sample rate and 'High' or 'Ultra' resampling
+quality, with headroom and buffer size as small as possible while not introducing
+any dropouts.  Smaller values reduce the lag between audio and video.</p>
 <p>In terms of controllers, consider using actual 2600 controllers.
-Several options exist, such as the <a href="http://www.2600-daptor.com">
-2600-daptor</a>,
+Several options exist, such as the 
+2600-daptor,
 <a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600">
 Stelladaptor</a>,  or <a href="http://bliss-box.net">Bliss-Box</a>.</p>
 
@@ -247,55 +286,12 @@ Stelladaptor</a>,  or <a href="http://bliss-box.net">Bliss-Box</a>.</p>
 <!---------------------------------------------------------------->
 
       </div>
-      <div class="footer"><hr><p>Copyright &copy; 1995-2025
+      <div class="footer"><hr><p><span class="copyright"></span>
 <a href="http://www.bradfordmott.com">Bradford W. Mott</a>,
 <a href="http://minbar.org">Stephen Anthony</a> and
 <a href="theteam.html">The Stella Team</a>
-<br/> Site Updated January 3, 2025</p>
+<br/><span class="site-updated"></span></p>
 </div>
     </div>
-    <div class="leftcolumn"><img src="menu-title.gif" width="125" height="125">
-
-<div class="menuheader">General</div>
-<ul>
-  <li><a href="index.html"       id="about"       >About Stella</a>
-  <li><a href="donations.html"   id="donations"   >DonationWare</a>
-  <li><a href="changelog.html"   id="news"        >ChangeLog</a>
-  <li><a href="screenshots.html" id="screenshots" >Screen Shots</a>
-  <li><a href="theteam.html"     id="team"        >The Team</a>
-  <li><a href="credits.html"     id="credits"     >Credits List</a>
-  <li><a href="todo.html"        id="todo"        >Todo List</a>
-</ul>
-<div class="menuheader">Documentation</div>
-<ul>
-        <li><a href="docs/index.html" id="guide">User's Guide</a>
-        <li><a href="faq.html" id="faq">FAQ (Frequently Asked Questions)</a>
-</ul>
-<div class="menuheader">Downloads</div>
-<ul>
-  <li><a href="downloads.html"   id="stable"      >Stable Releases</a>
-  <li><a href="development.html" id="development" >Development</a>
-</ul>
-<div class="menuheader">Important Links</div>
-<ul>
-  <li><a href="atari2600links.html" id="atarilinks"  >Atari 2600 Links</a>
-  <li><a href="homebrew.html"       id="homebrew"    >Homebrew Development</a>
-</ul>
-
-<div>&nbsp;</div>
-
-<a href="http://www.2600-daptor.com"><img src="2600-daptor_logo.png" alt="2600-daptor" /></a>
-<br/><br/>
-<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
-<br/><br/>
-<a href="http://bliss-box.net"><img src="blissbox_logo.png" alt="Bliss-Box" /></a>
-<br/><br/>
-<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-<input type="hidden" name="cmd" value="_s-xclick" />
-<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
-<input type="image" src="images/ppdonate.png" width="120" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-<img alt="" border="0" src="https://www.paypal.com/en_CA/i/scr/pixel.gif" width="1" height="1" />
-</form>
-</div>
   </body>
 </html>

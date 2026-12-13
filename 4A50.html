@@ -1,3 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Stella: 4A50 Bank-Switching Specification</title>
+    <link href="stella.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16" />
+  </head>
+  <body id="homebrew">
+    <div class="leftcolumn"><img src="menu-title.png" width="125" height="125" alt="Stella">
+
+<div class="menuheader">General</div>
+<ul>
+  <li><a href="index.html"       class="about"       >About Stella</a>
+  <li><a href="donations.html"   class="donations"   >DonationWare</a>
+  <li><a href="changelog.html"   class="news"        >ChangeLog</a>
+  <li><a href="screenshots.html" class="screenshots" >Screen Shots</a>
+  <li><a href="theteam.html"     class="team"        >The Team</a>
+  <li><a href="credits.html"     class="credits"     >Credits List</a>
+  <li><a href="todo.html"        class="todo"        >Todo List</a>
+</ul>
+<div class="menuheader">Documentation</div>
+<ul>
+        <li><a href="docs/index.html" class="guide">User's Guide</a>
+        <li><a href="faq.html" class="faq">FAQ (Frequently Asked Questions)</a>
+</ul>
+<div class="menuheader">Downloads</div>
+<ul>
+  <li><a href="downloads.html"   class="stable"      >Stable Releases</a>
+  <li><a href="development.html" class="development" >Development</a>
+</ul>
+<div class="menuheader">Important Links</div>
+<ul>
+  <li><a href="atari2600links.html" class="atarilinks"  >Atari 2600 Links</a>
+  <li><a href="homebrew.html"       class="homebrew"    >Homebrew Development</a>
+</ul>
+
+<div>&nbsp;</div>
+
+<img src="2600-daptor_logo.png" alt="2600-daptor" />
+<br/><br/>
+<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
+<br/><br/>
+<a href="http://bliss-box.net"><img src="blissbox_logo.png" alt="Bliss-Box" /></a>
+<br/><br/>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+<input type="hidden" name="cmd" value="_s-xclick" />
+<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
+<input type="image" src="images/ppdonate.png" width="120" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+</form>
+</div>
+    <div class="rightcolumn">
+      <div class="header"><img src="title.png" width="495" height="147" alt="Stella: A multi-platform Atari 2600 VCS emulator"></div>
+      <div class="content">
+
+<!---------------------------------------------------------------->
 <h1>4A50 bank-switching specification (semi-final)</h1>
 <h2>Introduction</h2>
 
@@ -6,7 +64,7 @@ programming flexibility to the Atari 2600.  It allows programs to use 64K of
 ROM and 32K of RAM with previously-unparalleled flexibility.  The hardware 
 address space of the cartridge is divided into six primary regions: 
 
-<table border=1>
+<table class="bordered">
 
 <tr><td>0071-007F, 00F4-00FF
 
@@ -82,7 +140,7 @@ cycle longer than in the non-page-crossing case.
 
 <h2>Bank-switching hotspots</h2> 
 
-<table border=1>
+<table class="bordered">
 
 <tr><td colspan=2><b>Address-triggered: switch upper bank</b>
 <tr><td>$6C00-$6CFF
@@ -97,7 +155,7 @@ cycle longer than in the non-page-crossing case.
 <td>Enable block 0-15 of RAM at $1000-$17FF
 <tr><td>Other $6Exx
 <td>Forbidden.
-<tr><td colspan=2><b>Address-triggered: switch middle bank
+<tr><td colspan=2><b>Address-triggered: switch middle bank</b>
 <tr><td>$6F10-$6F1F
 <td>Enable block 16-31 of ROM at $1800-$1DFF
 <tr><td>$6F40-$6F4F
@@ -211,10 +269,10 @@ without ill effect).<p>
 
 <b>Table setup</b><br>
 
-<tt>$7F00: Sixteen 00 bytes, then 12 copies of (01 02 04 08 10 20 40 80), 
+<code>$7F00: Sixteen 00 bytes, then 12 copies of (01 02 04 08 10 20 40 80), 
 then eight 00 bytes, then eight code bytes (see below).<br>
 $7F80: Sixteen FF bytes, then 12 copies of (FE FD FB F7 EF DF BF 7F), 
-then eight 00 bytes, then eight bytes for vectors etc.</tt><p>
+then eight 00 bytes, then eight bytes for vectors etc.</code><p>
 
 <b>Pixel plotting/erasure</b><br>
 <pre>; Plot pixel at X,Y
@@ -431,6 +489,15 @@ Not sure if I got all the terminating cases right, but examination of the code
 will reveal that it's pretty simple for a polygon-draw procedure WITH NO
 SUBROUTINE CALLS.  The code moves from one point to the next with nothing more
 than an 'iny', 'inx', 'dey', or 'dex.  Makes rapid drawing of shapes a snap.
+<!---------------------------------------------------------------->
 
-      
-
+      </div>
+      <div class="footer"><hr><p><span class="copyright"></span>
+<a href="http://www.bradfordmott.com">Bradford W. Mott</a>,
+<a href="http://minbar.org">Stephen Anthony</a> and
+<a href="theteam.html">The Stella Team</a>
+<br/><span class="site-updated"></span></p>
+</div>
+    </div>
+  </body>
+</html>

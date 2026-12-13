@@ -1,16 +1,61 @@
-<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+		<meta charset="utf-8">
 		<title>Stella: &quot;A Multi-Platform Atari 2600 VCS Emulator&quot;</title>
-		<link href="cssscreen.css" rel="stylesheet" media="screen">
-		<link href="cssprint.css" rel="stylesheet" media="print">
+		<link href="stella.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16" />
 	</head>
 	<body id="todo">
+		<div class="leftcolumn"><img src="menu-title.png" width="125" height="125" alt="Stella">
+
+<div class="menuheader">General</div>
+<ul>
+	<li><a href="index.html"       class="about"       >About Stella</a>
+	<li><a href="donations.html"   class="donations"   >DonationWare</a>
+	<li><a href="changelog.html"   class="news"        >ChangeLog</a>
+	<li><a href="screenshots.html" class="screenshots" >Screen Shots</a>
+	<li><a href="theteam.html"     class="team"        >The Team</a>
+	<li><a href="credits.html"     class="credits"     >Credits List</a>
+	<li><a href="todo.html"        class="todo"        >Todo List</a>
+</ul>
+<div class="menuheader">Documentation</div>
+<ul>
+        <li><a href="docs/index.html" class="guide">User's Guide</a>
+        <li><a href="faq.html" class="faq">FAQ (Frequently Asked Questions)</a>
+</ul>
+<div class="menuheader">Downloads</div>
+<ul>
+	<li><a href="downloads.html"   class="stable"      >Stable Releases</a>
+	<li><a href="development.html" class="development" >Development</a>
+</ul>
+<div class="menuheader">Important Links</div>
+<ul>
+	<li><a href="atari2600links.html" class="atarilinks"  >Atari 2600 Links</a>
+	<li><a href="homebrew.html"       class="homebrew"    >Homebrew Development</a>
+</ul>
+
+<div>&nbsp;</div>
+
+<img src="2600-daptor_logo.png"
+alt="2600-daptor" />
+<br/><br/>
+<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img
+src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
+<br/><br/>
+<a href="http://bliss-box.net"><img src="blissbox_logo.png"
+alt="Bliss-Box" /></a>
+<br/><br/>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+<input type="hidden" name="cmd" value="_s-xclick" />
+<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
+<input type="image" src="images/ppdonate.png" width="120" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+</form>
+</div>
 		<div class="rightcolumn">
-			<div class="header"><img src="title.png" height="145" width="495"></div>
+			<div class="header"><img src="title.png" width="495" height="147" alt="Stella: A multi-platform Atari 2600 VCS emulator"></div>
 			<div class="content">
 
       <p>A 'TODO' list is programmer-speak for a list of things that we need 'to
@@ -29,16 +74,13 @@ like to get to
         <li>Fix final remaining bugs in the TIA emulation (mostly done at this
 point).</li>
 
-        <li>Add support for KidVid controller,
-        and improve CompuMate emulation (accessing standalone cassette player).</li>
-
         <li>Add more debugger features, improve graphics access tracking,
 improve
         GUI, etc.</li>
 
-        <li>Look into adding movie recording or net play, and/or interface
-better
-        with 3rd-party recorders.</li>
+        <li>Look into adding net play, and recording/playback of input
+        files (raw video and audio output for 3rd-party tools is already
+        available with the <a href="docs/commandline.html">-rawstream</a> option).</li>
 
         <li>Improve ROM Audit functionality. </li>
 
@@ -56,58 +98,12 @@ href="https://github.com/stella-emu/stella/issues?q=is%3Aissue+is%3Aopen+label%3
 href="mailto:sa666666@gmail.com">contact me by email</a> or create an issue on Github.</p>
 
 			</div>
-			<div class="footer"><hr><p>Copyright &copy; 1995-2025
+			<div class="footer"><hr><p><span class="copyright"></span>
 <a href="http://www.bradfordmott.com">Bradford W. Mott</a>,
 <a href="http://minbar.org">Stephen Anthony</a> and
 <a href="theteam.html">The Stella Team</a>
-<br/>	Site Updated January 3, 2025</p>
+<br/><span class="site-updated"></span></p>
 </div>
 		</div>
-		<div class="leftcolumn"><img src="menu-title.gif" width="125" height="125">
-
-<div class="menuheader">General</div>
-<ul>
-	<li><a href="index.html"       id="about"       >About Stella</a>
-	<li><a href="donations.html"   id="donations"   >DonationWare</a>
-	<li><a href="changelog.html"   id="news"        >ChangeLog</a>
-	<li><a href="screenshots.html" id="screenshots" >Screen Shots</a>
-	<li><a href="theteam.html"     id="team"        >The Team</a>
-	<li><a href="credits.html"     id="credits"     >Credits List</a>
-	<li><a href="todo.html"        id="todo"        >Todo List</a>
-</ul>
-<div class="menuheader">Documentation</div>
-<ul>
-        <li><a href="docs/index.html" id="guide">User's Guide</a>
-        <li><a href="faq.html" id="faq">FAQ (Frequently Asked Questions)</a>
-</ul>
-<div class="menuheader">Downloads</div>
-<ul>
-	<li><a href="downloads.html"   id="stable"      >Stable Releases</a>
-	<li><a href="development.html" id="development" >Development</a>
-</ul>
-<div class="menuheader">Important Links</div>
-<ul>
-	<li><a href="atari2600links.html" id="atarilinks"  >Atari 2600 Links</a>
-	<li><a href="homebrew.html"       id="homebrew"    >Homebrew Development</a>
-</ul>
-
-<div>&nbsp;</div>
-
-<a href="http://www.2600-daptor.com"><img src="2600-daptor_logo.png"
-alt="2600-daptor" /></a>
-<br/><br/>
-<a href="http://www.grandideastudio.com/portfolio/stelladaptor-2600"><img
-src="stelladaptor_logo.png" alt="Stelladaptor" /></a>
-<br/><br/>
-<a href="http://bliss-box.net"><img src="blissbox_logo.png"
-alt="Bliss-Box" /></a>
-<br/><br/>
-<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-<input type="hidden" name="cmd" value="_s-xclick" />
-<input type="hidden" name="hosted_button_id" value="HFYGAYVAY9GT6" />
-<input type="image" src="images/ppdonate.png" width="120" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-<img alt="" border="0" src="https://www.paypal.com/en_CA/i/scr/pixel.gif" width="1" height="1" />
-</form>
-</div>
 	</body>
 </html>
