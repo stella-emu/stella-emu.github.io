@@ -107,6 +107,23 @@ make install (if you want to install locally)</div>
 dpkg-buildpackage</div>
     </li>
 
+    <li><p>AppImage (for release):
+    <p>The AppImage holds only Stella and SDL3; everything else (video drivers, display and
+      audio libraries, libstdc++, PNG, ZLib and SQLite) comes from the user's system. Build it
+      inside an Ubuntu 24.04 system (e.g. a chroot or container), so that it runs on any
+      distribution with glibc 2.38 or newer. That system needs g++-13, cmake, patchelf, wget,
+      libusb-1.0-0-dev and the SDL3 build dependencies listed in SDL's <I>docs/README-linux.md</I>.
+    <p><div class="con">cd 'location of stella source code'
+src/os/unix/Create_AppImage.sh</div>
+    <p>For example, with an schroot named <I>ubuntu_amd64_24.04</I>:
+    <p><div class="con">schroot -c ubuntu_amd64_24.04 -- src/os/unix/Create_AppImage.sh</div>
+    <p>This creates <B>Stella-<I>version</I>-x86_64.AppImage</B> in the current directory
+      (set <I>OUTDIR</I> to change it). The version is taken from <I>src/common/Version.hxx</I>.
+      If a git tag with that name exists the AppImage is built from the tag, otherwise from the
+      latest commit; uncommitted changes are never included. SDL3 is downloaded and built
+      automatically, in <I>~/src/SDL/stella-appimage</I> (set <I>WORKDIR</I> to change it).
+    </li>
+
     </ol>
   </li>
 
