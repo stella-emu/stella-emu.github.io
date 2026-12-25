@@ -15,7 +15,9 @@
 
         if(urlParams.has('version'))
         {
-          if(parseFloat(urlParams.get('version')) >= 8.0)
+          // Numeric collation compares each part as a number (8.0 < 8.0.1 < 8.1 < 10.0)
+          const latest = '8.0';
+          if(urlParams.get('version').localeCompare(latest, 'en', {numeric: true}) >= 0)
             alert("You already have the latest Stella version.");
           else
             alert("A newer version of Stella is available.");
