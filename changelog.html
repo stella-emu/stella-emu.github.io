@@ -114,6 +114,11 @@ Stella release 8.0 for Linux, macOS and Windows is now available.
     to the (now master) volume, so TIA sound can be set independently
     of AtariVox speech and KidVid audio.</li>
 
+<li>Added 'audio.low_pass' commandline argument and UI item, which
+    filters out the high-pitched tone in some games (notably Ms.
+    Pac-Man).  Off by default, since it alters the TIA sound
+    (issue <a href="https://github.com/stella-emu/stella/issues/1140">#1140</a>).</li>
+
 <li>Changing the audio sample rate now takes effect immediately.</li>
 
 <li>Paddle / Driving Controller; extra buttons added for both left and
