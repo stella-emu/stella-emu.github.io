@@ -73,7 +73,7 @@ body#homebrew a.homebrew {
 
 /* Footer text shared by every page: change it here only */
 .footer .copyright::before { content: "Copyright \00A9  1995-2026"; }
-.footer .site-updated::before { content: "Site Updated December 25, 2026"; }
+.footer .site-updated::before { content: "Site Updated January 15, 2027"; }
 
 /* Two-column listing tables (downloads, links, credits, ...) */
 table.listing { width: 100%; }

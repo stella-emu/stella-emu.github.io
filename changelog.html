@@ -57,6 +57,525 @@
 
 <!---------------------------------------------------------------->
 
+<H4>January 15, 2027</H4>
+Stella release 8.0 for Linux, macOS and Windows is now available.
+<ul>
+<li><b>Note: because of major codebase changes, the state file format has
+    changed, and old state files will not work with this release.</b></li>
+
+<li><b>Note: debugger scripts containing curly braces must be edited, since
+    these are no longer accepted (see below).</b></li>
+
+<li>Ported Stella to SDL3, with all the improvements that the latest
+    version of SDL provides (issue <a href="https://github.com/stella-emu/stella/issues/978">#978</a>).</li>
+
+<li>Added support for 'EFF' bankswitching (Bruce-Robert Pocock) for
+    Grizzards, as well as auto-detection of this format.  This board
+    features a 2 KiB save-to-cartridge EEPROM (MicroChip 24LC family)
+    connected via I&sup2;C, identical in interface to the AtariVox/SaveKey
+    (issue <a href="https://github.com/stella-emu/stella/issues/1107">#1107</a>).</li>
+
+<li>Added support for 'DEVC' bankswitching (DevCard), as well
+    as auto-detection of this format.  This is a new 16-bit cartridge
+    type with 24 KB of flat RAM across six non-contiguous 4 KB windows
+    (issue <a href="https://github.com/stella-emu/stella/issues/1149">#1149</a>).</li>
+
+<li>Added Memory View (Christian Hammers), a new debugger window that
+    shows RIOT RAM, cartridge RAM and ROM as a live map of reads, writes
+    and executed code, for most bankswitching schemes.  Breakpoints and
+    traps can be set directly from the map (issue <a href="https://github.com/stella-emu/stella/issues/1161">#1161</a>, <a href="https://github.com/stella-emu/stella/issues/1196">#1196</a>).</li>
+
+<li>Further enhanced UA bankswitching to support more Brazilian carts,
+    including one discovered by bootsector and Eric Fraga of AtariAge.
+    (issue <a href="https://github.com/stella-emu/stella/issues/1152">#1152</a>).</li>
+
+<li>Added support for CompuMate cassette load/save for binary images
+    (Basic, PictureMate, SoundMate).  Special thanks to Golden Child
+    for their initial implementation in MAME, and for sharing this
+    with Stella (issue <a href="https://github.com/stella-emu/stella/issues/79">#79</a>).</li>
+
+<li>Added support for AR/Supercharger cassette load from MP3 and WAV,
+    using real Supercharger BIOS, loaded from SCBIOS.zip (NTSC or
+    PAL BIOS chosen to match the display format) (issue <a href="https://github.com/stella-emu/stella/issues/286">#286</a>).</li>
+
+<li>Added full KidVid audio support; simply place KidVidAudio.zip in
+    your config directory (see docs).</li>
+
+<li>Added AtariVox speech (SpeakJet) emulation, now the default; a real
+    device can still be selected with 'avoxmode' or in Devices &amp; Ports.
+    AtariVox is now also auto-detected.  Thanks to Andrew Davie for the
+    register-based idea.</li>
+
+<li>AtariVox and SaveKey now share one EEPROM file (savekey_eeprom.dat).
+    An existing atarivox_eeprom.dat is merged into it automatically,
+    and kept as atarivox_eeprom.dat.old.</li>
+
+<li>Added 'audio.tia_volume' commandline argument and UI item, relative
+    to the (now master) volume, so TIA sound can be set independently
+    of AtariVox speech and KidVid audio.</li>
+
+<li>Changing the audio sample rate now takes effect immediately.</li>
+
+<li>Paddle / Driving Controller; extra buttons added for both left and
+    right paddle.</li>
+
+<li>Fixed controller pins 5 and 9 being swapped in the code, debugger
+    widgets and event names (issue <a href="https://github.com/stella-emu/stella/issues/1159">#1159</a>, <a href="https://github.com/stella-emu/stella/issues/1164">#1164</a>).</li>
+
+<li>Added option for switching Stella's theme in sync with OS
+    (issue <a href="https://github.com/stella-emu/stella/issues/959">#959</a>).</li>
+
+<li>ASCII folding; non-ASCII characters in filenames and directories
+    (including Greek, Cyrillic, Latin Extended) are folded to ASCII
+    equivalents in the UI (issue <a href="https://github.com/stella-emu/stella/issues/1051">#1051</a>, <a href="https://github.com/stella-emu/stella/issues/1054">#1054</a>, <a href="https://github.com/stella-emu/stella/issues/1084">#1084</a>, <a href="https://github.com/stella-emu/stella/issues/1133">#1133</a>).</li>
+
+<li>Selecting entries in various file selection dialogs now remembers
+    selections when moving forward and backward in the filesystem
+    (issue <a href="https://github.com/stella-emu/stella/issues/1039">#1039</a>).</li>
+
+<li>Improved text editing functionality in PromptWidget (issue <a href="https://github.com/stella-emu/stella/issues/361">#361</a>):
+<ul>
+    <li>Enhanced selection and cut/copy/paste from keyboard</li>
+    <li>Added undo and redo support</li>
+    <li>Added mouse support (selection, cut/copy/paste)</li>
+    <li>All actions have keyboard shortcuts</li>
+</ul></li>
+
+<li>Huge rework of the UI code, allowing dynamic layout of widgets,
+    fonts and resizing of windows (issue <a href="https://github.com/stella-emu/stella/issues/291">#291</a>).</li>
+
+<li>Every UI font is now its own setting ('ui.font.dialog', '.launcher',
+    '.rominfo', '.info', '.small', '.debuggerlabel', '.debuggertext',
+    '.debuggerdisasm').  The old font settings are not carried over, so
+    fonts revert to defaults after upgrading.</li>
+
+<li>HiDPI mode is now Auto/On/Off and can be changed while running; UI
+    scaling also works at fractional pixel densities and when moving
+    between displays.</li>
+
+<li>The 'video' renderer setting now defaults to 'auto', which picks the
+    best SDL3 renderer for the platform (Direct3D 9 on Windows for now);
+    the renderer actually in use is shown in Video &amp; Audio settings.</li>
+
+<li>UI improvements:
+<ul>
+    <li>ROM info area and launcher buttons can be toggled without a restart</li>
+    <li>MP3/WAV files (Supercharger tapes) have a cassette icon in the
+        launcher</li>
+    <li>Tabbed dialogs remember the last selected tab (per session)</li>
+    <li>List scrollbars are hidden when not needed</li>
+    <li>'Confirm exit' is now honoured for every way of exiting (Ctrl-Q,
+        closing the window, etc.)</li>
+    <li>Dialogs use a smaller font when the TIA window is too small for
+        the selected one (setting is unchanged), and 'Dialog too large'
+        suggests a fix (issue <a href="https://github.com/stella-emu/stella/issues/1200">#1200</a>)</li>
+    <li>Removed the 'Debugger' tab from Developer settings; the debugger
+        font is now in User Interface settings, and 'Trap on ghost reads'
+        is in the 'Emulation' tab</li>
+</ul></li>
+
+<li>Added 'sscrop' commandline argument and associated UI item that
+    crops saved PNG snapshots, removing black borders (issue <a href="https://github.com/stella-emu/stella/issues/1106">#1106</a>).</li>
+
+<li>Added 'statedir' and 'statewithrom' commandline arguments and
+    associated UI items that allow to change state file location,
+    including always putting it with the ROM (issue <a href="https://github.com/stella-emu/stella/issues/1086">#1086</a>).</li>
+
+<li>Added 'seed' commandline argument, which sets the seed of Stella's
+    random number generator, so that a run can be repeated exactly.</li>
+
+<li>Added 'rawstream' commandline argument (Newbroo-Games), which writes
+    every frame, audio sample and RIOT RAM state to a file for use by
+    external tools (issue <a href="https://github.com/stella-emu/stella/issues/1185">#1185</a>).</li>
+
+<li>Added developer option for disabling PlusROM support (issue <a href="https://github.com/stella-emu/stella/issues/1019">#1019</a>).</li>
+
+<li>Merged the autofire on/off and rate settings, which could disagree
+    in the UI; 'autofire' now takes the rate in Hz (0 = off), and
+    'autofirerate' was removed.</li>
+
+<li>Changing controllers while a game runs (hotkeys or Game Properties)
+    is now reliable:
+<ul>
+    <li>State files and rewind survive the change; a controller saved as
+        another type is skipped, keeping the current one</li>
+    <li>KidVid audio stops, a CompuMate keeps its cassette state, and a
+        light gun shows the cursor</li>
+    <li>The change-controller hotkeys start from the detected type (and
+        the correct port with swapped ports), and skip CompuMate</li>
+    <li>QuadTari now saves and resets its two attached controllers</li>
+    <li>A new SaveKey/AtariVox no longer sometimes loads stale EEPROM data</li>
+</ul></li>
+
+<li>Fixed several long-standing bugs and crashes:
+<ul>
+    <li>KidVid onscreen message showing the wrong game name</li>
+    <li>Launcher 'Go Up' button in the bottom bar not working (issue <a href="https://github.com/stella-emu/stella/issues/1047">#1047</a>)</li>
+    <li>Crash when a ROM file can't be read (issue <a href="https://github.com/stella-emu/stella/issues/1053">#1053</a>)</li>
+    <li>Crash when rewinding after toggling fullscreen (issue <a href="https://github.com/stella-emu/stella/issues/1078">#1078</a>)</li>
+    <li>Crash in favorites handling (issue <a href="https://github.com/stella-emu/stella/issues/1118">#1118</a>)</li>
+    <li>Possible crash from onscreen messages sent by PlusROM/Supercharger
+        loads (race condition)</li>
+    <li>KidVid leaking an audio stream for every song played or skipped</li>
+    <li>Small memory leaks in the UI</li>
+    <li>'-listrominfo' output in the wrong order</li>
+    <li>Potential memory corruption in DPC+ and CDF (issue <a href="https://github.com/stella-emu/stella/issues/127">#127</a>)</li>
+    <li>Autodetection writing to SaveKey/AtariVox EEPROM (issue <a href="https://github.com/stella-emu/stella/issues/1191">#1191</a>)</li>
+    <li>ROM cheats restoring wrong data when disabled, switching banks or
+        changing cart RAM, and crashing on 0840, MDM and CompuMate carts</li>
+    <li>TV jitter and player sprite state not surviving a state load</li>
+</ul></li>
+
+<li>Fixed several controller handling problems:
+<ul>
+    <li>Analog sticks were impossible to map in Input settings when the
+        controller has an axis that rests off-centre, such as an analog
+        trigger (issue <a href="https://github.com/stella-emu/stella/issues/797">#797</a>, <a href="https://github.com/stella-emu/stella/issues/1147">#1147</a>); this requires more testing, since the
+        actual report is for a PS3 controller, which I don't have</li>
+    <li>Joystick axes beyond the first four can now be mapped and are saved
+        (issue <a href="https://github.com/stella-emu/stella/issues/1063">#1063</a>)</li>
+    <li>Stelladaptor/2600-daptor devices lost their port when unplugged,
+        replugged or swapped; they are now strictly plug-and-play and can't
+        be remapped (issue <a href="https://github.com/stella-emu/stella/issues/1206">#1206</a>)</li>
+    <li>Replugging one of several identical controllers could lose its
+        mappings, or give it those of another one</li>
+    <li>Changing mappings while a game runs could break its controls</li>
+    <li>'Port' in the controller database was ignored for paddles, and now
+        takes effect immediately</li>
+    <li>Remapping could pick the wrong axis, or ignore a long button press</li>
+    <li>Button + direction combos could get stuck when released</li>
+    <li>'Cancel' in Input settings now discards mapping changes</li>
+    <li>Driving controllers no longer steer by themselves when an analog
+        stick rests off-centre</li>
+</ul></li>
+
+<li>Renamed the dead zone settings to 'Joystick' and 'Paddle/driving' in
+    the UI; 'adeadzone' is now 'paddledeadzone' (old value is kept).</li>
+
+<li>Several fixes for ELF cartridges:
+<ul>
+    <li>Fixed losing sync with the 6507 after a WSYNC halt, crashing into
+        the debugger (e.g. Broomball)</li>
+    <li>An unresolved weak symbol is no longer logged as an error; it is
+        valid and resolves to 0</li>
+    <li>Fixed the TV format chosen by filename pattern or autodetection
+        being ignored, always starting as NTSC (issue <a href="https://github.com/stella-emu/stella/issues/1096">#1096</a>)</li>
+    <li>Added vcsWrite4() to the ELF vcsLib (Dionoid)</li>
+    <li>Loading a state (and rewinding) recompiles ARM code only once
+        the whole state is loaded, instead of several times</li>
+</ul></li>
+
+<li>Added the 'Josho' palette, sampled from real NTSC and PAL consoles
+    over RF by Josho (issue <a href="https://github.com/stella-emu/stella/issues/1173">#1173</a>).</li>
+
+<li>Converted Perl programs in src/tools to Python, and found/fixed
+    some bugs in the process.</li>
+
+<li>Emulation accuracy:
+<ul>
+    <li>Implemented more accurate RESMP0/RESMP1 behaviour (issue <a href="https://github.com/stella-emu/stella/issues/213">#213</a>)</li>
+    <li>Implemented proper PA7 behaviour in M6532 (issue <a href="https://github.com/stella-emu/stella/issues/108">#108</a>)</li>
+    <li>Implemented 'Late RESPx' behaviour exhibited on some consoles
+        (Light sixer, Jr.) (issue <a href="https://github.com/stella-emu/stella/issues/699">#699</a>)</li>
+    <li>Fixed missing playfield collisions during HMOVE blanks (issue <a href="https://github.com/stella-emu/stella/issues/548">#548</a>)</li>
+    <li>Fixed undefined behaviour in the playfield during an extended
+        HBLANK after RSYNC</li>
+    <li>Properly initialise HMxy shadow registers (issue <a href="https://github.com/stella-emu/stella/issues/1081">#1081</a>)</li>
+    <li>VSYNC now only takes effect once it has lasted at least 2
+        scanlines, as on a real TV; shorter pulses are ignored</li>
+    <li>TV jitter emulation now also considers VBLANK during VSYNC, at
+        jitter sensitivity 6 and above</li>
+    <li>Polling SWCHA multiple times per frame now detects events and
+        works as expected; fixes California Games not passing BMX event,
+        and others (issue <a href="https://github.com/stella-emu/stella/issues/858">#858</a>, <a href="https://github.com/stella-emu/stella/issues/689">#689</a>)</li>
+    <li>Enhanced PAL-60 detection, searches for signature (e.g. PAL60)
+        in ROM (issue <a href="https://github.com/stella-emu/stella/issues/1061">#1061</a>)</li>
+    <li>Improved the default NTSC custom palette</li>
+    <li>PAL gray colors; aligned gray colors in the standard PAL palette
+        (issue <a href="https://github.com/stella-emu/stella/issues/1066">#1066</a>)</li>
+    <li>3E/3E+ now decode A12; writes to cart space at $F000-$F03F no
+        longer reach the TIA or switch banks</li>
+    <li>Fixed 3E+ games using RAM banks and PlusROM together (issue <a href="https://github.com/stella-emu/stella/issues/1058">#1058</a>)</li>
+    <li>Fixed 3EX RAM banks at 64K and above aliasing lower banks, and RAM
+        being allocated at twice its size (Newbroo-Games)
+        (issue <a href="https://github.com/stella-emu/stella/issues/1177">#1177</a>, <a href="https://github.com/stella-emu/stella/issues/1176">#1176</a>, <a href="https://github.com/stella-emu/stella/issues/728">#728</a>)</li>
+    <li>Fixed AtariVox speech bytes lost after EEPROM access (Omicron,
+        Palomino), and Omicron's first phrase starting late</li>
+    <li>Fixed CDFJ+/CDF fast-fetch false trigger; thanks to Andrew Davie
+        (issue <a href="https://github.com/stella-emu/stella/issues/1190">#1190</a>)</li>
+    <li>Fixed similar DPC+ fast-fetch false trigger (issue <a href="https://github.com/stella-emu/stella/issues/745">#745</a>)</li>
+    <li>Fixed zero page indexed reads (zp,X and zp,Y) not wrapping within
+        page zero, as on a real 6502; this affected the debugger's data
+        source address, and could cause false FE bank switches
+        (izzetemredemir) (issue <a href="https://github.com/stella-emu/stella/issues/1208">#1208</a>)</li>
+    <li>Added joystick detection pattern for RubyQ</li>
+    <li>PlusROM now allows only one request at a time, as on real hardware
+        (nikaotix) (issue <a href="https://github.com/stella-emu/stella/issues/1089">#1089</a>)</li>
+</ul></li>
+
+<li>Debugger improvements:
+<ul>
+    <li>Fixed bug with 2K ROMs sometimes not being disassembled correctly
+        (issue <a href="https://github.com/stella-emu/stella/issues/907">#907</a>)</li>
+    <li>Fixed possible crash when debugging E7 ROMs (issue <a href="https://github.com/stella-emu/stella/issues/1017">#1017</a>); the fix
+        was included in 7.0 but not listed there</li>
+    <li>Several improvements to the disassembler, including ability to save
+        multi-bank ROM disassembly files, better disassembly of code in ZP
+        RAM, self-modified code marked with '~', and code search seeded by
+        access counts; currently doesn't support all bankswitch schemes, and
+        needs further testing (issue <a href="https://github.com/stella-emu/stella/issues/604">#604</a>)</li>
+    <li>Added syntax colouring to the disassembly, with separate colours for
+        labels, instructions, operands and data types; several themes are
+        included, and each colour can be customized.  Off by default; select
+        'Disassembly colors' in the right-click menu (issue <a href="https://github.com/stella-emu/stella/issues/924">#924</a>)</li>
+    <li>dbg.logexec; new option to log debugger script execution output
+        to a file, also adds dbg.script command-line parameter (issue <a href="https://github.com/stella-emu/stella/issues/1121">#1121</a>)</li>
+    <li>CPU register address tracking improved; better display of addresses
+        in CPU registers</li>
+    <li>Duplicate label warning; debugger now warns when a label is defined
+        that already exists (issue <a href="https://github.com/stella-emu/stella/issues/1067">#1067</a>)</li>
+    <li>resMP1() display bug fixed in the debugger output</li>
+    <li>Yacc/Bison (debugger prompt parsing) code converted to modern C++
+        (issue <a href="https://github.com/stella-emu/stella/issues/241">#241</a>)</li>
+    <li>Uppercase hex setting was not being saved; fixed</li>
+    <li>Cheat code dialog; double-Escape bug fixed, also fixes long-standing
+        debugger "Search RAM" Escape lockup</li>
+    <li>Fixed location of debugger script not matching documentation
+        (issue <a href="https://github.com/stella-emu/stella/issues/1120">#1120</a>)</li>
+    <li>Fixed 'save' naming the script after the cart, not the ROM file,
+        so it was never auto-loaded</li>
+    <li>Fixed debugger Rewind/Unwind/Run tooltips showing the wrong keys</li>
+    <li>Fix controller widget crash in I/O tab in certain cases (issue <a href="https://github.com/stella-emu/stella/issues/954">#954</a>)</li>
+    <li>Fixed a possible crash in the I/O tab after the controller type was
+        changed; the old controller's widget is disabled until the next
+        ROM load</li>
+    <li>Improve AR/Supercharger debugger area (issue <a href="https://github.com/stella-emu/stella/issues/200">#200</a>)</li>
+    <li>Fixed Step and Trace (buttons and prompt commands) doing nothing
+        when stepping from a breakpoint address</li>
+    <li>'step' and 'trace' prompt commands now honour their count argument,
+        which was previously ignored</li>
+    <li>Prompt command arguments are now validated more strictly; 'type'
+        with an invalid end address no longer hangs, 'ram' and 'rom' reject
+        values over $ff, 'cheat' accepts more than one code, and extra
+        arguments are reported instead of silently ignored (issue <a href="https://github.com/stella-emu/stella/issues/1199">#1199</a>)</li>
+    <li>Fixed a nested 'exec' in a debugger script changing the file prefix
+        used by the outer script</li>
+    <li>Fixed crash when a debugger script runs itself (directly or via
+        another script) with 'exec'</li>
+    <li>Expressions that can't be parsed are now reported as errors,
+        instead of being treated as -1; negative values are also now
+        printed correctly</li>
+    <li>'help' now reports unknown commands</li>
+    <li>Prompt commands and scripts now accept tabs between arguments, and
+        leading blanks before a command</li>
+    <li>Fixed crash when continuing emulation after a 'trace' that stopped
+        before the subroutine returned (e.g. at a breakpoint inside it)</li>
+    <li>'runTo' and 'stepWhile' can now be rewound/unwound</li>
+    <li>'timer' serialization; timer state now saved/restored with
+        savestates (issue <a href="https://github.com/stella-emu/stella/issues/1116">#1116</a>)</li>
+    <li>Fixed timers saved with 'save' not loading back correctly when they
+        used mirrors ('+'), any bank ('*') or specific banks (issue <a href="https://github.com/stella-emu/stella/issues/932">#932</a>, <a href="https://github.com/stella-emu/stella/issues/1077">#1077</a>)</li>
+    <li>Fixed functions that use other functions, anything using a built-in
+        function, and 'breakLabel' breakpoints not loading from a saved
+        debugger script</li>
+    <li>Fixed crash when writing to a TIA register many times while paused</li>
+    <li>Fixed 'type' showing wrong directive and tentative flags</li>
+    <li>'timer' now reports invalid arguments, instead of silently using
+        an invalid bank</li>
+    <li>'runTo' now reports the correct instruction count, and 'runTo' /
+        'runToPc' can be rewound even when the target wasn't found</li>
+    <li>Errors in debugger scripts are now listed (with line numbers) in
+        the script's summary, instead of only in the dbg.logexec log</li>
+    <li>Debugger scripts run at startup (autoexec, romname.script,
+        -dbg.script) now name their 'dump'/'saveSnap' files with a
+        timestamp, instead of no prefix</li>
+    <li>'exec' now reports a missing script file by the name given</li>
+    <li>Fixed 'run' in the middle of a debugger script (or autoexec.script)
+        leaving bankswitching disabled when later commands stepped the
+        emulation; 'run' now takes effect once the script has finished</li>
+    <li>Fixed watches on expressions (e.g. 'watch a+1') always showing
+        'BAD WATCH', and watches containing spaces not loading from a
+        saved debugger script</li>
+    <li>Fixed T1024 timer clocks display (issue <a href="https://github.com/stella-emu/stella/issues/1057">#1057</a>)</li>
+    <li>Fixed Starpath/Supercharger disassembly, broken since 6.7 (issue <a href="https://github.com/stella-emu/stella/issues/1075">#1075</a>)</li>
+    <li>Fixed Carry flag display not updating when stepping (issue <a href="https://github.com/stella-emu/stella/issues/1131">#1131</a>)</li>
+    <li>Fixed crash using the mouse wheel in the TIA zoom window (issue <a href="https://github.com/stella-emu/stella/issues/1141">#1141</a>)</li>
+    <li>Fixed false 'write to read port' breaks on E7 carts (issue <a href="https://github.com/stella-emu/stella/issues/1105">#1105</a>)</li>
+    <li>Out-of-band peek/poke no longer increase access counters (issue <a href="https://github.com/stella-emu/stella/issues/1178">#1178</a>)</li>
+    <li>Inspecting memory in the debugger, including from conditional
+        breakpoints and traps, no longer disturbs the emulation (clearing
+        timer flags, switching banks, advancing a MovieCart, etc.)
+        (issue <a href="https://github.com/stella-emu/stella/issues/299">#299</a>)</li>
+    <li>'rom' command can now patch code in RIOT RAM for more cart types
+        (issue <a href="https://github.com/stella-emu/stella/issues/874">#874</a>)</li>
+    <li>Fixed 'saveRom' for 4K CommaVid ROMs writing the ROM twice and losing
+        the saved RAM</li>
+    <li>Fixed breakpoints in bank 255</li>
+    <li>Fixed Cart RAM labels for banked RAM beyond bank 0 (3E, 3E+, 3EX,
+        GL), and 3EX page headings wrapping at 64K</li>
+    <li>Fixed crash using '?' with 'saveDis'</li>
+    <li>Fixed reads of TIA addresses $0E/$0F shown as $1E/$1F in the
+        disassembly, so files written by 'saveDis' reassemble correctly
+        (issue <a href="https://github.com/stella-emu/stella/issues/1211">#1211</a>)</li>
+    <li>Config, DASM list and symbol files now load before autoexec scripts
+        run</li>
+    <li>'help' is now case-insensitive</li>
+    <li>Added 'busyRate' command (Christian Hammers)</li>
+    <li>Prompt commands now parse arguments like a terminal, so expressions
+        can contain spaces ('ram 80 a + 1'); use parentheses if grouping is
+        needed, and double quotes for file names with spaces.  Curly braces
+        are no longer accepted; scripts using them must be edited
+        (issue <a href="https://github.com/stella-emu/stella/issues/1203">#1203</a>)</li>
+    <li>Added MVC cart widget, and more hotspot info for UA carts</li>
+    <li>PlusROM area keeps the last sent/received data</li>
+    <li>Disassembly labels now honour the uppercase hex setting</li>
+    <li>The prompt now re-wraps its text when the debugger is resized,
+        instead of being cleared (issue <a href="https://github.com/stella-emu/stella/issues/1207">#1207</a>)</li>
+    <li>Fixed leftover text from earlier output showing through long
+        prompt output, and a blank line after output lines that exactly
+        fill the prompt width</li>
+    <li>Fixed command output overwriting a multi-line command when Enter
+        was pressed with the cursor before its last line</li>
+</ul></li>
+
+<li>Efficiency improvements:
+<ul>
+    <li>Serializer completely reworked; much faster state save/load,
+        buffered file writes</li>
+    <li>ZIP handler reworked; zero-copy reads, no per-read allocations,
+        better caching, fixed a critical bug where data was read 8 bytes
+        at a time instead of in bulk</li>
+    <li>TIA rendering; eliminated per-pixel multiplies and divides in hot path</li>
+    <li>TIA and audio processing: about 10% less CPU</li>
+    <li>LinkedObjectPool switched from std::list to std::vector (cache-friendly)</li>
+    <li>PNGLibrary; zero-copy loading implemented</li>
+    <li>JPGLibrary; files now loaded once (previously loaded twice: once for
+        image, once for metadata)</li>
+    <li>Bankswitch class reworked to use std::array + binary search</li>
+    <li>Props/PropsSet modernized; binary search, faster copy/move</li>
+    <li>Multiple internal maps converted from std::map to std::unordered_map
+        (Debugger, CheatManager, FavoritesManager, GlobalKeyHandler, PropsSet,
+        FBBackend, Settings)</li>
+    <li>Keymap and JoyMap switched from unordered_map to sorted vector with
+        binary search (faster for sizes involved)</li>
+    <li>Fixed state save files being very large when they didn't need to be</li>
+    <li>Dialog surfaces now upload up to 50% less data per frame, and bezels
+        up to 98% less data per frame</li>
+    <li>Window resizing reallocates textures ~69% less often</li>
+</ul></li>
+
+<li>For the Windows port:
+<ul>
+    <li>FSNodeWINDOWS now uses UTF-16 internally; fixes corruption and not
+        saving to correct directories with non-ASCII filenames
+        (issue <a href="https://github.com/stella-emu/stella/issues/1051">#1051</a>, <a href="https://github.com/stella-emu/stella/issues/1054">#1054</a>, <a href="https://github.com/stella-emu/stella/issues/1084">#1084</a>, <a href="https://github.com/stella-emu/stella/issues/1133">#1133</a>)</li>
+    <li>Added a native Windows on ARM port</li>
+    <li>The installer now removes DLLs left by a previous install
+        (old SDL2.dll, etc.)</li>
+    <li>Visual Studio 2026 Community Edition now required for C++23</li>
+</ul></li>
+
+<li>For the Mac port:
+<ul>
+    <li>Minimum OS version is macOS 26; future releases will likely be ARM-only</li>
+    <li>AboutBox removed; going forward, all UI's will be in Stella directly</li>
+    <li>ROM drag-and-drop onto the Stella app icon now supported</li>
+    <li>Bundles a patched SDL 3.4.22, which keeps window contents in step with
+        the window during live resizing, and fixes a Metal error when exiting</li>
+    <li>Fixed launcher/debugger being maximized after toggling fullscreen;
+        macOS native fullscreen (green button, Ctrl-Cmd-F) is now disabled,
+        since it put Stella's fullscreen state out of sync</li>
+    <li>Home directory is now found properly instead of using a hardcoded
+        path</li>
+    <li>Xcode 26.0 now required for C++23</li>
+</ul></li>
+
+<li>For the Linux/UNIX port:
+<ul>
+    <li>XDGPaths class added; centralizes home/appdir resolution following
+        XDG spec</li>
+    <li>Implemented -baseinappdir (previously Windows-only feature)</li>
+    <li>Wayland/HiDPI improvements due to SDL3</li>
+    <li>Restore printing from -help to not use paging; instead the user
+        can pipe through less, as expected by most UNIX apps (issue <a href="https://github.com/stella-emu/stella/issues/962">#962</a>)</li>
+    <li>Fixed compiling with GUI support disabled (issue <a href="https://github.com/stella-emu/stella/issues/1169">#1169</a>)</li>
+    <li>Fixed cross-compiling; configure now uses the host pkg-config
+        (Stephen Kitt) (issue <a href="https://github.com/stella-emu/stella/issues/1065">#1065</a>)</li>
+    <li>'configure' detects SDL3 properly and accepts alternate paths for
+        all libraries</li>
+    <li>Debian package build now lists libgtest-dev as a build dependency
+        (SvOlli) (issue <a href="https://github.com/stella-emu/stella/issues/1049">#1049</a>)</li>
+    <li>g++-13 or clang 19 now required for C++23</li>
+</ul></li>
+
+<li>For the libretro port:
+<ul>
+    <li>RetroAchievements; basic support added (issue <a href="https://github.com/stella-emu/stella/issues/946">#946</a>)</li>
+    <li>KidVid WAV playback; libretro port can now play WAV files for KidVid
+        carts (KidVidAudio.zip goes in saves/stella/)</li>
+    <li>Keyboard/Keypad controller handling added; Star Raiders now playable
+        (issue <a href="https://github.com/stella-emu/stella/issues/963">#963</a>)</li>
+    <li>Added mouse input for dial/wheel/trackball, analog deadzone, paddle
+        absolute/relative mode, lightgun crosshair and vertical overscan crop
+        options; fixed aspect ratio, palette option and audio pacing
+        (hunterk) (<a href="https://github.com/stella-emu/stella/issues/1083">#1083</a>, <a href="https://github.com/stella-emu/stella/issues/1085">#1085</a>)</li>
+    <li>SaveKey/AtariVox support added; NVRAM files go in saves/stella/nvram</li>
+    <li>AtariVox speech emulation added (real devices not supported)</li>
+    <li>Expanded controller list in RetroArch UI with documentation</li>
+    <li>Choosing a controller for a port now actually plugs it in, at boot or
+        while a game runs; 'Automatic' restores the ROM's own controller</li>
+    <li>Savestate size is now fixed per ROM, so rewind and run-ahead no
+        longer fail during AtariVox speech or after a controller change</li>
+    <li>Core options v2 categories with legacy fallback (issue <a href="https://github.com/stella-emu/stella/issues/1114">#1114</a>, <a href="https://github.com/stella-emu/stella/issues/1115">#1115</a>)</li>
+    <li>FSNodeLIBRETRO rewritten as a proper FSNode implementation; fixes
+        file load/save issues</li>
+    <li>Android 16 KB page support (issue <a href="https://github.com/stella-emu/stella/issues/1148">#1148</a>)</li>
+    <li>webOS added to CI (issue <a href="https://github.com/stella-emu/stella/issues/1129">#1129</a>)</li>
+    <li>Savestates fixed: was saving all zeroes, loading past end of data
+        (issue <a href="https://github.com/stella-emu/stella/issues/1146">#1146</a>)</li>
+    <li>OSD messaging from Stella routed to libretro core</li>
+    <li>Fast-forward audio suppression</li>
+    <li>Added reload/next game option (jfroco) (<a href="https://github.com/stella-emu/stella/issues/1059">#1059</a>)</li>
+    <li>More core settings exposed (messages, palette, DPC pitch, etc)</li>
+    <li>Fixed ROMs inside ZIP files not loading (issue <a href="https://github.com/stella-emu/stella/issues/1166">#1166</a>)</li>
+    <li>File I/O now goes through the frontend VFS (Android SAF, network);
+        ROMs served from memory now get the correct MD5 and cart size
+        (WizzardSK) (issue <a href="https://github.com/stella-emu/stella/issues/1172">#1172</a>, <a href="https://github.com/stella-emu/stella/issues/1183">#1183</a>)</li>
+    <li>New CI builds: Linux ARM64, Linux/Windows 32-bit, Android x86, Switch,
+        Switch 2 (issue <a href="https://github.com/stella-emu/stella/issues/1154">#1154</a>, <a href="https://github.com/stella-emu/stella/issues/1162">#1162</a>, <a href="https://github.com/stella-emu/stella/issues/1179">#1179</a>, <a href="https://github.com/stella-emu/stella/issues/1180">#1180</a>, <a href="https://github.com/stella-emu/stella/issues/1202">#1202</a>)</li>
+    <li>Fixed crash when changing the 'Console display' or PAL60/NTSC50
+        detection options while a game runs, or when loading another game</li>
+    <li>Fixed core hanging on ROMs that crash or jam the CPU</li>
+    <li>'Phosphor mode: off' now applies at load, also for ROMs that enable
+        phosphor in their properties</li>
+</ul></li>
+
+<li>Hardened ZIP handling, state file loading, the properties database
+    and the debugger parser against malformed data (out-of-bounds reads,
+    undefined behaviour); also fixed a crash after a failed state load
+    on carts with extra RAM or PlusROM.</li>
+
+<li>Context help and manual links now open the locally installed copy of
+    the manual when there is one, and only go online when it isn't found
+    (issue <a href="https://github.com/stella-emu/stella/issues/948">#948</a>).</li>
+
+<li>Codebase now uses C++23 features; minimum required compilers are listed
+    above.</li>
+
+<li>Removed R77 port; SDL3 not supported on that platform.</li>
+
+<li>Updated included libraries (libpng, zlib, etc) to latest stable version.</li>
+
+<li>Updated bezel properties and bezel files.</li>
+
+<li>Updated internal ROM properties database to ROM-Hunter version 21
+    (thanks go to RomHunter for his tireless research in this area).
+    Related to this, updated the snapshot collection, and added internal
+    tools to handle future RomHunter releases.</li>
+</ul>
+-Have fun!
+
+
 <H4>October 5, 2024</H4>
 Stella release 7.0 for Linux, macOS and Windows is now available.
 <ul>
@@ -115,7 +634,6 @@ Stella release 7.0 for Linux, macOS and Windows is now available.
 <li>Codebase now uses C++20 features, which means a minimum of gcc-11
     or clang-10 for Linux/Mac, and Visual Studio 2022 for Windows.</li>
 </ul>
--Have fun!
 
 
 <H4>February 18, 2024</H4>
